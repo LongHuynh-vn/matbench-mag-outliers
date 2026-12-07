@@ -31,8 +31,8 @@ The spin-artifact reading rests on the pre-specified supporting moment check plu
 **The leaderboard ranking is robust; the absolute numbers are not.**
 - Removing the outliers leaves the F1 ranking of all 73 models almost unchanged: Kendall τ = 0.996, the top-10 is
   unchanged, and no model moves more than one place. The non-circular variant gives the same picture.
-- Removing the outliers lowers the best model's MAE by 43.4% (`[42.5%, 44.2%]`), from 0.0169 to 0.0096 eV/atom (compared with a 48.4% `[47.5%, 49.2%]` drop when removing the best model's own top 2.7% largest-error structures).
-- Removing the outliers lowers the MAE of top-10 models by a median of 41%, against 11% for models ranked 41 and below (vs. 46.2% and 18.9% for each model's own top-2.7% tail).
+- Removing the outliers lowers the best model's MAE by 43.4% (`[42.5%, 44.3%]`), from 0.0169 to 0.0096 eV/atom (compared with a 48.4% `[47.6%, 49.2%]` drop when removing the best model's own top 2.7% largest-error structures).
+- Removing the outliers lowers the MAE of top-10 models by a median of 41.4%, against 11.1% for models ranked 41 and below (vs. 46.2% and 18.9% for each model's own top-2.7% tail).
 
 ## Verdicts (frozen rules)
 
@@ -139,7 +139,7 @@ magnetic.
 
 ### E2. WBM's own DFT state is quenched far more often in outliers
 
-Restricted to magnetic-element materials with a copied entry:
+Restricted to matched magnetic-element materials:
 
 | | Quenched outliers | Quenched controls |
 |---|---|---|
@@ -148,7 +148,7 @@ Restricted to magnetic-element materials with a copied entry:
 
 So when the calculation is redone, the quenching disappears.
 
-**By element** (quenched share, outliers vs controls):
+**By element** (quenched share across all matched magnetic-element entries, outliers vs controls):
 
 | Element | Outliers | Controls |
 |---|---|---|
@@ -165,7 +165,7 @@ So when the calculation is redone, the quenching disappears.
 | U | 29% | 22% |
 | Eu | 0% | 0% |
 
-### E3. Single-point error s by DFT magnetic state (MACE-MPA-0; ORB-v3 within 0.006)
+### E3. Single-point error s by DFT magnetic state (MACE-MPA-0; ORB-v3 median s within 0.006 eV/atom)
 
 | Group | Outliers: n, median s, share s < −0.1 | Controls: n, median s, share s < −0.1 |
 |---|---|---|
@@ -219,12 +219,14 @@ Variant (i) reproduces the leaderboard. Full table: `results/ranking.csv`.
 
 Median relative MAE reduction by leaderboard band (consensus O, non-circular ranks 11–20, and each model's own top-2.7% tail control):
 
-| Ranks | (ii) Minus O | (iii) Minus ranks 11–20 | Own top-2.7% control | Share of own-tail drop captured by O | F1 gain in (ii) |
+| Ranks | (ii) Minus O | (iii) Minus ranks 11–20\* | Own top-2.7% control | Share of own-tail drop captured by O | F1 gain in (ii) |
 |---|---|---|---|---|---|
-| 1–10 | 41.2% | 40% | 46.2% | 89.2% | +0.010 |
+| 1–10 | 41.4% | 40% | 46.2% | 89.2% | +0.010 |
 | 11–20 | 35.7% | 36% | 41.0% | 88.3% | +0.010 |
 | 21–40 | 25.6% | 26% | 32.3% | 82.2% | +0.009 |
-| 41–73 | 11.1% | 11% | 18.9% | 59.0% | +0.004 |
+| 41–73 | 11.1% | 11% | 18.9% | 59.1% | +0.004 |
+
+*\*Column (iii) uses the sign-agnostic ranks 11–20 set from `results/ranking.csv` (`n = 5,660`); requiring all 10 models to err in the same direction (`n = 5,528` in `results/tail_control_and_cis.json`) gives `38.9%`, `34.5%`, `25.1%`, and `10.1%` across the four bands (`40.9%` `[40.0%, 41.8%]` for the best model).*
 
 **Interpretation**
 

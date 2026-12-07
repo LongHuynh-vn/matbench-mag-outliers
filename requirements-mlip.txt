@@ -1,5 +1,5 @@
-# Separate study venv (Python 3.12). Not the shared root env: orb-models needs filelock<4, the root env's torch pins 4.2.5.
-# uv venv -p 3.12 venv_mlip && uv pip install --python venv_mlip/bin/python -r requirements-mlip.txt
+# Dedicated Python 3.12 environment (`orb-models` 0.7.0 requires `filelock<4`).
+# python3.12 -m venv .venv-mlip && source .venv-mlip/bin/activate && pip install -r requirements-mlip.txt
 ase==3.29.0
 cached-path==1.8.10
 e3nn==0.4.4
@@ -11,6 +11,7 @@ numpy==2.5.4
 nvalchemi-toolkit-ops==0.3.1
 orb-models==0.7.0
 pandas==3.1.0
+PyYAML==6.0.4
 pymatgen==2026.10.24
 pymatgen-core==2026.10.31
 scikit-learn==1.9.1

@@ -1,12 +1,15 @@
-"""Compute per-model own-top-2.7% tail control (B3) and bootstrap 95% CIs (C4).
+"""Compute per-model own-top-2.7% tail control and bootstrap 95% CIs.
 
-Offline mode (no external downloads): computes 5,000-draw bootstrap 95% CIs (seed 20261207)
-for all headline proportions from `results/per_material_sp.csv.gz`.
+Offline mode (no external downloads, requires only numpy): computes 5,000-draw
+bootstrap 95% CIs (seed 20261207) for all headline proportions from
+`results/per_material_sp.csv.gz`, preserving any existing `tail_control` block in
+the output JSON.
 
-Full mode (`--wbm` and `--models-dir` / `--preds-dir`): also evaluates removing each model's
-own top 5,861 (2.7%) largest-|err| unique-prototype structures across all 73 models in
-`results/ranking.csv` as a heavy-tail reference control alongside the shared consensus set O
-and non-circular ranks 11-20 set.
+Full mode (`--wbm`, `--models-dir`, and `--preds-dir`): also evaluates removing
+each model's own top 5,861 (2.7%) largest-|err| unique-prototype structures across
+all 73 models in `results/ranking.csv` (using 5,000 Poisson bootstrap draws for
+best-model relative MAE drops) as a heavy-tail reference control alongside the
+shared consensus set O and non-circular ranks 11-20 set.
 """
 
 import argparse
@@ -18,8 +21,6 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
-import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
@@ -106,6 +107,8 @@ def compute_proportion_cis():
 
 
 def load_model_urls(models_dir: Path, wanted: set[str]) -> dict[str, tuple[str, int]]:
+    import yaml
+
     urls = {}
     for yml in sorted(models_dir.glob("*/*.yml")):
         d = yaml.safe_load(yml.read_text(encoding="utf-8"))
@@ -132,6 +135,8 @@ def download_one(item, preds_dir: Path):
 
 
 def compute_tail_control(wbm_path: Path, models_dir: Path, preds_dir: Path):
+    import pandas as pd
+
     ranking = pd.read_csv(RES / "ranking.csv")
     models = ranking["model"].tolist()
     urls = load_model_urls(models_dir, set(models))
@@ -225,15 +230,14 @@ def compute_tail_control(wbm_path: Path, models_dir: Path, preds_dir: Path):
     own_best = np.zeros(len(uniq_idx), dtype=bool)
     own_best[vp[np.argpartition(ae_best[vp], -n_O)[-n_O:]]] = True
 
-    # Vectorized bootstrap over valid materials (2,000 draws; n=215k makes CIs very tight!)
+    # Poisson bootstrap over valid materials (N_BOOT = 5,000 draws; asymptotically exact for n=215,488)
     a_v = ae_best[ok_best]
     m_O_v = (~in_O[ok_best]).astype(np.float64)
     m_n10_v = (~in_O_n10[ok_best]).astype(np.float64)
     m_own_v = (~own_best[ok_best]).astype(np.float64)
     n_v = len(a_v)
-    # Fast Poisson bootstrap (exact asymptotically for n=215,488, matches multinomial to 1e-4)
     d_O, d_n10, d_own = [], [], []
-    for _ in range(1000):
+    for _ in range(N_BOOT):
         w = rng.poisson(1.0, size=n_v)
         wa = w * a_v
         full_b = wa.sum() / w.sum()
@@ -295,18 +299,29 @@ def main():
     p.add_argument("--wbm", type=Path, default=None)
     p.add_argument("--models-dir", type=Path, default=None)
     p.add_argument("--preds-dir", type=Path, default=None)
+    p.add_argument("--out", type=Path, default=RES / "tail_control_and_cis.json")
     args = p.parse_args()
 
-    out = {"seed": SEED, "n_boot": N_BOOT, "proportion_cis": compute_proportion_cis()}
-    if args.wbm and args.models_dir and args.preds_dir:
-        out["tail_control"] = compute_tail_control(args.wbm, args.models_dir, args.preds_dir)
+    full_args = (args.wbm, args.models_dir, args.preds_dir)
+    if any(full_args) and not all(full_args):
+        p.error("Full mode requires all three of --wbm, --models-dir, and --preds-dir.")
 
-    dest = RES / "tail_control_and_cis.json"
+    dest = args.out
+    out = {"seed": SEED, "n_boot": N_BOOT, "proportion_cis": compute_proportion_cis()}
+    if all(full_args):
+        out["tail_control"] = compute_tail_control(args.wbm, args.models_dir, args.preds_dir)
+    elif dest.exists():
+        existing = json.loads(dest.read_text(encoding="utf-8"))
+        if "tail_control" in existing:
+            out["tail_control"] = existing["tail_control"]
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print("Wrote", dest)
     if "tail_control" in out:
         tc = out["tail_control"]
-        print(f"Evaluated {tc['n_models_evaluated']}/73 models (max |MAE diff vs ranking.csv| = {tc['max_abs_mae_diff_vs_ranking_csv']})")
+        mode = "Recomputed" if all(full_args) else "Preserved existing"
+        print(f"{mode} tail_control: {tc['n_models_evaluated']}/73 models (max |MAE diff vs ranking.csv| = {tc['max_abs_mae_diff_vs_ranking_csv']})")
         print("Best model:", json.dumps(tc["best_model"], indent=2))
         print("By rank band:", json.dumps(tc["by_rank_band"], indent=2))
 

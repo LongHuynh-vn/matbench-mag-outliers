@@ -19,7 +19,7 @@ import torch
 from pymatgen.core import Structure
 from pymatgen.io.ase import AseAtomsAdaptor
 
-torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))  # shared machine: at most 4
+torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))  # cap CPU threads at 4 by default
 model, device, dtype, struct_path, out_path = sys.argv[1:6]
 limit = int(sys.argv[6]) if len(sys.argv) > 6 else None
 

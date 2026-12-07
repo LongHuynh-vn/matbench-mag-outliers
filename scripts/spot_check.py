@@ -1,7 +1,7 @@
 """Zero-dependency verification of headline tables and 5 concrete WBM outlier examples.
 
 Reads only the committed files under `results/` (`per_material_sp.csv.gz`, `ranking.csv`,
-`results.json`, `exploratory.json`) using Python's standard library.
+`results.json`, `exploratory.json`, `tail_control_and_cis.json`) using Python's standard library.
 """
 
 import csv
@@ -14,7 +14,7 @@ RES = ROOT / "results"
 
 SPOT_IDS = [
     ("E1 recomputed magnetic (Alexandria matches MLIPs within 7 meV/atom)", "wbm-2-35298"),
-    ("E1 recomputed magnetic (Alexandria matches MLIPs within 7 meV/atom)", "wbm-1-1942"),
+    ("E1 recomputed magnetic (Alexandria matches MLIPs within 8 meV/atom)", "wbm-1-1942"),
     ("E2 energy-matched spin-quenched outlier vs Tier-1 magnetic control", "wbm-1-24577"),
     ("E2 energy-matched spin-quenched outlier vs Tier-1 magnetic control", "wbm-1-22312"),
     ("Relaxation-path outlier (MLIPs agree at DFT geometry, diverge on relax)", "wbm-1-5151"),
