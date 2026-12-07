@@ -26,6 +26,7 @@ def main():
         rows = list(csv.DictReader(f))
     res = json.loads((RES / "results.json").read_text(encoding="utf-8"))
     exp = json.loads((RES / "exploratory.json").read_text(encoding="utf-8"))
+    tc = json.loads((RES / "tail_control_and_cis.json").read_text(encoding="utf-8"))
     with (RES / "ranking.csv").open("r", encoding="utf-8") as f:
         ranks = list(csv.DictReader(f))
 
@@ -38,10 +39,12 @@ def main():
     print(f"Verified ranking.csv          : {len(ranks)} released models")
     print(f"Pre-registered verdicts       : H-path={res['verdict_H_path']}, H-label={res['verdict_H_label']}, H-PES={res['verdict_H_PES']}")
     rk = res["ranking"]
+    bm = tc["tail_control"]["best_model"]
+    b10 = tc["tail_control"]["by_rank_band"]["1-10"]
     print(
         f"Leaderboard (minus 5,861)     : Kendall tau={rk['ii_minus_O']['kendall_tau_F1_rank_vs_full']:.4f}, "
         f"best MAE {rk['i_full']['best_MAE']:.4f} -> {rk['ii_minus_O']['best_MAE']:.4f} eV/atom "
-        f"(non-circular: {rk['iii_minus_O_next10']['best_MAE']:.4f})"
+        f"(own top-2.7% tail control: {bm['mae_no_own_top2p7']:.4f}, top-10 median drop {b10['median_rel_drop_O']*100:.1f}% vs {b10['median_rel_drop_own_top2p7']*100:.1f}%)"
     )
     e2c = exp["E2_quenched_share_magnetic_materials_copy_only"]
     e5 = exp["E5_tier1_pairs_both_matched_magnetic"]

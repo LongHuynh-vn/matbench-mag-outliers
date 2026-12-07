@@ -1,34 +1,41 @@
 # Matbench Discovery Consensus Outliers: Magnetic Single-Point vs. Relaxation-Path Errors
 
-A pre-registered benchmark-hygiene audit of the **5,861 consensus outliers (2.7%)** on the WBM unique-prototype test set (215,488 structures) where all top-10 released Matbench Discovery machine-learning interatomic potentials (MLIPs) disagree with the WBM formation energy by more than `0.1 eV/atom`.
+An audit of the **5,861 consensus outliers (2.7%)** on the WBM unique-prototype test set (215,488 structures) where all top-10 released Matbench Discovery machine-learning interatomic potentials (MLIPs) disagree with the WBM formation energy by more than `0.1 eV/atom`.
 
-> **Pre-registered verdicts upfront:** Under the frozen rules in [`PREREGISTER.md`](PREREGISTER.md), **`H-path` is MIXED** (`48.7%` MACE-MPA-0 / `51.1%` ORB-v3 path-dominated, short of the `60%` threshold), and **`H-label` and `H-PES` are UNDETERMINED** by the pre-registered Alexandria energy-difference test because the copy check fired (`92.6%` of matched controls had `|E_Alexandria - E_WBM| < 1 meV/atom`, consistent with reuse). The spin-quenching evidence below combines a pre-specified magnetic-moment comparison with clearly labeled exploratory analyses (`E1` to `E5`). The headline `41%` median relative MAE reduction across the top ten (`43%` for the best model) comes from removing the **entire 5,861-material flagged set** (both the magnetic single-point half and the relaxation-path half).
+> **Pre-registration provenance and verdicts upfront:** The rules in [`PREREGISTER.md`](PREREGISTER.md) were frozen on 2026-11-02 before any outcome was computed; the pre-registration was kept in a private research notebook and its original commit history is not part of this public repository. Under those frozen rules, **`H-path` is MIXED** (`48.7%` MACE-MPA-0 / `51.1%` ORB-v3 path-dominated, short of the `60%` threshold), and **`H-label` and `H-PES` are UNDETERMINED** by the pre-registered Alexandria energy-difference test because the copy check fired (`92.6%` of matched controls had `|E_Alexandria - E_WBM| < 1 meV/atom`, consistent with reuse). The spin-quenching evidence below combines a pre-specified magnetic-moment comparison with clearly labeled exploratory analyses (`E1` to `E5`). Removing the **entire 5,861-material flagged set** lowers top-10 MAE by a median of `41%` (`43%` for the best model), compared against a `46%` (`48%` best-model) heavy-tail ceiling when removing each model's own top-2.7% errors.
 
 ## Summary of Findings
 
-1. **The 5,861 consensus outliers split roughly 50/50 between two error components** (CPU float64 single-point evaluations of `MACE-MPA-0` and `ORB-v3` on 11,722 WBM DFT-relaxed structures: 5,861 outliers and 5,861 matched controls, of which `4,721` matched on Tier-1 exact chemical system, `1,125` on Tier-2 magnetic-element set, and `15` on Tier-3 nearest composition):
-   - **Magnetic single-point component (`48.9%` to `51.3%` of $O_m$):** The discrepancy is already present at the WBM DFT-relaxed geometry (`|s| >= |r|`). Among magnetic-element outliers, `58.1%` to `60.3%` are single-point dominated (`median |s| = 0.122` to `0.126 eV/atom`). Among non-magnetic outliers (`n = 828` MACE / `881` ORB), only `0.0%` to `1.2%` are single-point dominated (`median |s| = 0.007` to `0.016 eV/atom`, close to controls).
-   - **Relaxation-path component (`48.7%` to `51.1%` of $O_m$, `2,629` to `2,841` materials):** Model and DFT agree at the DFT geometry, but the model relaxes the unrelaxed input into a lower-energy structure. Whether DFT was trapped in a higher minimum or the MLIP found a spurious minimum remains open without new DFT runs.
+1. **The 5,861 consensus outliers split roughly 50/50 between two error components** (CPU float64 single-point evaluations of `MACE-MPA-0` and `ORB-v3` on 11,722 WBM DFT-relaxed structures: 5,861 outliers and 5,861 matched controls, of which `4,721` matched on Tier-1 exact chemical system, `1,125` on Tier-2 magnetic-element set, and `15` on Tier-3 nearest composition; 95% bootstrap CIs from `results/tail_control_and_cis.json`, 5,000 draws, seed `20261207`):
+   - **Magnetic single-point component (`51.3%` `[49.9%, 52.6%]` MACE / `48.9%` `[47.6%, 50.2%]` ORB of $O_m$):** The discrepancy is already present at the WBM DFT-relaxed geometry (`|s| >= |r|`). Among magnetic-element outliers, `60.3%` `[58.9%, 61.8%]` (MACE) / `58.1%` `[56.7%, 59.6%]` (ORB) are single-point dominated (`median |s| = 0.126` / `0.122 eV/atom`). Among non-magnetic outliers (`n = 828` MACE / `881` ORB), only `1.2%` `[0.5%, 2.1%]` / `0.0%` are single-point dominated (`median |s| = 0.016` / `0.007 eV/atom`, close to controls).
+   - **Relaxation-path component (`48.7%` `[47.4%, 50.1%]` MACE, `2,631` materials / `51.1%` `[49.8%, 52.4%]` ORB, `2,839` materials):** Model and DFT agree at the DFT geometry (`|s| < |r|`), but the model relaxes the unrelaxed input into a different structure (**lower** in predicted energy for `61.8%` `[60.0%, 63.6%]` MACE / `67.0%` `[65.3%, 68.7%]` ORB, and **higher** for the remaining `38.2%` / `33.0%`, e.g., `wbm-1-5151` with `r = +0.29 eV/atom`). Whether DFT was trapped in a higher minimum or the MLIP found a spurious minimum remains open without new DFT runs.
 
 2. **Pre-specified and exploratory magnetic-moment checks point toward DFT spin-state quenching in WBM** (structure-matched Alexandria PBE entries across a seeded random sample of 1,500 outliers and 1,500 matched controls):
-   - **Reuse check (pre-specified):** `92.6%` of matched controls (`84.9%` of outliers) have Alexandria energies within `1 meV/atom` of WBM, consistent with reuse. Because Alexandria does not document per-entry provenance, we infer that reported magnetic moments on these energy-matched entries reflect WBM's own DFT run.
-   - **Pre-specified supporting moment check:** Across matched magnetic-element entries (`n = 1,174` outliers vs. `1,233` controls), median moment per magnetic atom is **`0.05 μB`** in outliers versus **`2.74 μB`** in controls (`65.4%` vs. `18.4%` below `0.5 μB` per magnetic atom; KS = `0.49`, `p = 3e-131`).
-   - **Exploratory spin-quenching checks (`E2`, `E5`):** Restricting to energy-matched (`|ΔA| < 1 meV/atom`) magnetic-element entries (`E2`), **`73.5%` of outliers have no site moment >= 0.5 μB** versus **`17.4%` of matched controls** (dropping to `13.0%` vs. `16.7%` on recomputed entries). Across `928` Tier-1 chemical-system-matched magnetic pairs (`E5`), outlier-quenched / control-magnetic occurs in **`484` pairs vs. `34` reversed** (exact McNemar `p = 5e-103`).
-   - **Exploratory recomputed subset (`E1`, non-random, `|ΔA| >= 1 meV/atom`, `n = 123` MACE / `117` ORB):** Where Alexandria differs from WBM by at least `1 meV/atom`, it finds a magnetic state (`95.9%` to `97.4%` magnetic) `0.215 eV/atom` lower than WBM, closing at least half of the model-to-WBM gap in `91.9%` to `93.2%` of cases (median `|model - Alexandria| = 0.042` to `0.045 eV/atom`). Because Alexandria recomputed `15.1%` of outliers versus `7.4%` of controls for undocumented reasons, `E1` is exploratory rather than confirmatory.
+   - **Reuse check (pre-specified):** `92.6%` of matched controls (`84.9%` of outliers) have Alexandria energies within `1 meV/atom` of WBM, consistent with reuse. Because Alexandria does not document per-entry provenance, we treat reported magnetic moments on these energy-matched entries as reflecting WBM's own DFT run.
+   - **Pre-specified supporting moment check:** Across matched magnetic-element entries (`n = 1,174` outliers vs. `1,233` controls), median moment per magnetic atom is **`0.05 μB`** in outliers versus **`2.74 μB`** in controls (`65.4%` `[62.7%, 68.3%]` vs. `18.4%` `[16.3%, 20.6%]` below `0.5 μB` per magnetic atom; KS = `0.49`, `p = 3e-131`).
+   - **Exploratory spin-quenching checks (`E2`, `E5`):** Restricting to energy-matched (`|ΔA| < 1 meV/atom`) magnetic-element entries (`E2`), **`73.5%` `[70.7%, 76.1%]` of outliers have no site moment >= 0.5 μB** versus **`17.4%` `[15.2%, 19.7%]` of matched controls** (dropping to `13.0%` `[8.1%, 17.8%]` vs. `16.7%` on recomputed entries). Across `928` Tier-1 chemical-system-matched magnetic pairs (`E5`), outlier-quenched / control-magnetic occurs in **`484` pairs vs. `34` reversed** (exact McNemar `p = 5e-103`).
+   - **Exploratory recomputed subset (`E1`, non-random, `|ΔA| >= 1 meV/atom`, `n = 123` MACE / `117` ORB):** Where Alexandria differs from WBM by at least `1 meV/atom`, it finds a magnetic state (`95.9%` `[92.7%, 99.2%]` / `97.4%` `[94.0%, 100.0%]` magnetic) `0.215 eV/atom` lower than WBM, closing at least half of the model-to-WBM gap in `91.9%` `[87.0%, 95.9%]` / `93.2%` `[88.0%, 97.4%]` of cases (median `|model - Alexandria| = 0.045` / `0.042 eV/atom`). Because Alexandria recomputed `15.1%` of outliers versus `7.4%` of controls for undocumented reasons, `E1` is exploratory rather than confirmatory.
 
-3. **Leaderboard impact across all 73 released models:**
-   - **Rankings barely move:** Removing all 5,861 outliers leaves the F1 order nearly unchanged (**Kendall $\tau = 0.996$**, zero top-10 swaps, max rank change 1). Removing the non-circular holdout-defined outlier set (defined by models ranked 11 to 20) gives **Kendall $\tau = 0.993$** (only #9 and #10 swap).
-   - **Top-model MAE is about 1.7x higher with the flagged set included:** Removing the full 5,861-material flagged set cuts the best model's MAE by **43%** (`0.0169 -> 0.0096 eV/atom`; `0.0098 eV/atom` non-circular). The median relative MAE reduction is **41%** across models ranked 1 to 10 (`40%` non-circular) versus **11%** across models ranked 41 to 73.
+3. **Leaderboard impact and own-tail reference control across all 73 released models:**
+   - **Rankings barely move:** Removing all 5,861 outliers leaves the F1 order nearly unchanged (**Kendall $\tau = 0.996$**, zero top-10 swaps, max rank change 1). Removing the non-circular holdout-defined outlier set (defined by models ranked 11 to 20, `5,660` structures) gives **Kendall $\tau = 0.993$** (only #9 and #10 swap).
+   - **MAE drop relative to a heavy-tail control (`results/tail_control_and_cis.json`):** Removing *any* heavy-tailed 2.7% subset lowers MAE substantially, so the `43%` drop alone does not prove label errors. As a reference control, removing each model's **own top 2.7% (`5,861`) largest-error structures** drops the best model's MAE by **`48.4%`** `[47.5%, 49.2%]` (`0.0169 -> 0.0087 eV/atom`) and top-10 median MAE by **`46.2%`**. What separates top models from weaker models is how strongly that tail is *shared*: for ranks 1–10, the shared consensus set $O$ overlaps **`76.6%`** of each model's own top-2.7% tail and captures **`89.2%`** of the own-tail MAE drop (`41.2%` vs. `46.2%`; best model `43.4%` `[42.5%, 44.2%]`), whereas for ranks 41–73 consensus $O$ overlaps only **`39.3%`** of each model's own top-2.7% tail (`11.1%` vs. `18.9%`).
 
-| Variant (73 released models) | Removed | Kendall $\tau$ (F1) | Top-10 swaps | Best F1 | Best MAE (eV/atom) | Top-10 median relative MAE drop |
-|---|---:|---:|---:|---:|---:|---:|
-| (i) Full WBM unique prototypes | 0 | n/a | n/a | 0.9349 | 0.0169 | n/a |
-| (ii) Minus consensus outliers $O$ (top-10 defined) | 5,861 | 0.996 | 0 | 0.9448 | **0.0096** | **41%** |
-| (iii) Minus ranks 11 to 20 outliers (non-circular) | 5,660 | 0.993 | 2 (#9/#10) | 0.9467 | **0.0098** | **40%** |
+| Variant (73 released models) | Removed | Kendall $\tau$ (F1) | Top-10 swaps | Best F1 | Best MAE (eV/atom) | Top-10 median rel. MAE drop | Ranks 41–73 median rel. MAE drop |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| (i) Full WBM unique prototypes | 0 | n/a | n/a | 0.9349 | 0.0169 | n/a | n/a |
+| (ii) Minus consensus outliers $O$ (top-10 defined) | 5,861 | 0.996 | 0 | 0.9448 | **0.0096** (`-43.4%`) | **41.2%** | 11.1% |
+| (iii) Minus ranks 11–20 outliers (non-circular) | 5,660 | 0.993 | 2 (#9/#10) | 0.9467 | **0.0098** (`-42.0%`) | **40%**\* | 11% |
+| *(Control)* Minus each model's own top-2.7% `\|err\|` | 5,861 / model | n/a | n/a | n/a | 0.0087 (`-48.4%`) | 46.2% | 18.9% |
+
+*\*`40%` uses the sign-agnostic ranks 11–20 set in `results/ranking.csv` (`n = 5,660`); requiring all 10 models to err in the same direction (`n = 5,528` in `results/tail_control_and_cis.json`) gives `38.9%` top-10 median (`40.9%` `[40.0%, 41.8%]` best model).*
+
+## Related Work
+
+Rosen et al. (Sept 2026, [arXiv:2609.33823](https://arxiv.org/abs/2609.33823), *Democratizing Atomistic Simulation Workflows for the AI Era with the Quantum Accelerator*) show on 100 WBM high-energy MD structures that evaluating foundation MLIPs against WBM's `MPRelaxSet` DFT settings rather than each MLIP's own training DFT settings (pseudopotentials, Hubbard U) inflates energy MAE substantially (e.g., `69.4 -> 19.8 meV/atom` for `PET-OMat-XL`). Our audit examines a complementary source of error on relaxed WBM `unique_prototypes`: within-setting consensus outliers driven roughly equally by DFT spin-state quenching in magnetic compounds and relaxation-path differences.
 
 ## Instant Verification (Zero Dependencies)
 
-Inspect the committed 11,722-entry flag table (`results/per_material_sp.csv.gz`), 73-model leaderboard (`results/ranking.csv`), and 5 concrete `wbm-*` examples using only Python's standard library:
+Inspect the committed 11,722-entry flag table (`results/per_material_sp.csv.gz`), 73-model leaderboard (`results/ranking.csv`), tail-control JSON (`results/tail_control_and_cis.json`), and 5 concrete `wbm-*` examples using only Python's standard library:
 
 ```bash
 python3 scripts/spot_check.py
@@ -40,19 +47,20 @@ python3 scripts/spot_check.py
 - `max |site moment| < 0.5 μB` detects complete spin quenching, not low-spin vs. high-spin or ferro- vs. antiferromagnetic misassignments.
 - The Alexandria analysis covers a seeded random sample of 1,500 outlier/control pairs, not all 5,861 outliers.
 - The relaxation-path decomposition assumes the MP2020 energy correction is identical at the DFT-relaxed and model-relaxed structures.
+- The `2023-12-13-wbm-summary.csv.gz` snapshot was used (matching the Matbench Discovery leaderboard snapshot at evaluation time).
 
 ## Repository Contents
 
-- `PREREGISTER.md`: Hypotheses, matching tiers, copy check, and decision rules preserved verbatim from before any outcome was computed *(note: line 6 references an earlier exploratory check `failure_scouting_wave2_20261102/lanes/materials.md` from a private lab notebook)*.
-- `RESULTS_REPORT.md`: Complete pre-registered verdicts, tables (`E1` to `E5`), leaderboard recomputation, deviations, and caveats.
+- `PREREGISTER.md`: Hypotheses, matching tiers, copy check, and decision rules preserved verbatim from 2026-11-02 *(note: line 6 references a private exploratory notebook entry prior to this public repository)*.
+- `RESULTS_REPORT.md`: Complete pre-registered verdicts, tables (`E1` to `E5`), leaderboard and own-tail reference recomputation, deviations, and caveats.
 - `VERIFY.md`: 5 concrete `wbm-*` examples and summary verification log.
-- `scripts/`: Standalone Python scripts (`spot_check.py`, `build_sets.py`, `single_points.py`, `alexandria_match.py`, `analyze.py`, `exploratory.py`, plus `download_preds.py` and `discovery_headroom.py` for acquiring public inputs).
-- `results/`: Compact JSON/CSV outputs (`results.json`, `exploratory.json`, `ranking.csv`, `build_sets.json`) and `per_material_sp.csv.gz` (the 11,722-structure outlier and matched-control flag table with `s`, `t`, `r`, and Alexandria moments).
+- `scripts/`: Standalone Python scripts (`spot_check.py`, `tail_control_and_cis.py`, `build_sets.py`, `single_points.py`, `alexandria_match.py`, `analyze.py`, `exploratory.py`, plus `download_preds.py` and `discovery_headroom.py` for acquiring public inputs).
+- `results/`: Compact JSON/CSV outputs (`results.json`, `exploratory.json`, `tail_control_and_cis.json`, `ranking.csv`, `build_sets.json`) and `per_material_sp.csv.gz` (the 11,722-structure outlier and matched-control flag table with `s`, `t`, `r`, and Alexandria moments).
 - `requirements-mlip.txt`: Pinned Python 3.12 environment (`torch`, `mace-torch`, `orb-models`, `pymatgen`, `ase`).
 
 ## Full Reproduction (~20 min Compute on Apple M4 Pro CPU, After Input Acquisition)
 
-All inputs are public (WBM summary from `janosh/matbench-discovery`, Materials Cloud record `2021.68` / `qp8qv-gry23`, Figshare model predictions, and the Alexandria PBE OPTIMADE API). No raw data files are committed. The ~20-minute CPU runtime below assumes prepared public inputs (`wbm-summary.csv.gz`, `reproduction.csv`, `inventory.csv`, downloaded model predictions in `dl_discovery/` via `scripts/download_preds.py`, and WBM CSE archives in `dl_mc_wbm/`).
+All inputs are public (WBM summary `2023-12-13-wbm-summary.csv.gz` from `janosh/matbench-discovery`, Materials Cloud record `2021.68` / `qp8qv-gry23`, Figshare model predictions, and the Alexandria PBE OPTIMADE API). No raw data files are committed.
 
 ```bash
 python -m venv .venv-mlip && source .venv-mlip/bin/activate
@@ -68,7 +76,8 @@ OMP_NUM_THREADS=3 python -I scripts/single_points.py orb  cpu float64 work/struc
 # 3. Query and structure-match Alexandria PBE (~3.5 min)
 OMP_NUM_THREADS=1 python -I scripts/alexandria_match.py work/sets.csv work/structures.jsonl.gz dl_alexandria/ work/alexandria.csv 3
 
-# 4. Pre-registered analysis and exploratory checks E1 to E5 (~1 min)
+# 4. Pre-registered analysis, exploratory checks E1-E5, and own-tail control + CIs (~2 min)
 python -I scripts/analyze.py wbm-summary.csv.gz reproduction.csv inventory.csv dl_discovery/ work/sets.csv work/sp_mace.csv work/sp_orb.csv work/alexandria.csv results/
 python -I scripts/exploratory.py wbm-summary.csv.gz reproduction.csv dl_discovery/ results/per_material_sp.csv.gz work/alexandria.csv results/exploratory.json
+python -I scripts/tail_control_and_cis.py --wbm wbm-summary.csv.gz --models-dir matbench_discovery/models --preds-dir dl_discovery/
 ```

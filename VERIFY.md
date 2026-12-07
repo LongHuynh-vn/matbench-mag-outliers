@@ -19,7 +19,9 @@ All values read directly from `results/per_material_sp.csv.gz` (`11,722` rows: `
 5. **`wbm-1-5151` (relaxation-path outlier):**
    - Both `MACE` (`s = +0.0047`) and `ORB` (`s = +0.0044`) agree with WBM within `5 meV/atom` at the DFT geometry, then relax to a different basin (`mace_r = +0.2915`, `orb_r = +0.2909 eV/atom`).
 
-## 2. Pre-Registered Verdicts & Honest Limits
-- **`H-path` = MIXED** (`48.7%` MACE / `51.1%` ORB path-dominated, short of the pre-registered `60%` threshold).
+## 2. Pre-Registered Verdicts, Own-Tail Control & Honest Limits
+- **Pre-registration provenance:** `PREREGISTER.md` was frozen on 2026-11-02 before computing outcomes in a private notebook; its original commit history is not part of this fresh public repository.
+- **`H-path` = MIXED** (`48.7%` `[47.4%, 50.1%]` MACE, `2,631` materials / `51.1%` `[49.8%, 52.4%]` ORB, `2,839` materials path-dominated, short of the `60%` threshold; `61.8%` / `67.0%` of path-dominated outliers have `r < 0`, while `38.2%` / `33.0%` relax to higher energy).
 - **`H-label` / `H-PES` = UNDETERMINED** by the pre-registered Alexandria energy test because `92.6%` of matched controls had `|dA| < 1 meV/atom` (consistent with reuse).
-- **Exploratory spin-quenching checks (`E1`–`E5`)** are explicitly labeled exploratory; no fresh DFT runs were performed, and the `41%` top-10 median relative MAE reduction (`43%` for the best model) removes the full `5,861`-structure flagged set (both halves).
+- **Own-tail heavy-tail control (`results/tail_control_and_cis.json`):** Removing each model's own top 2.7% (`5,861`) largest-error structures cuts the best model's MAE by `48.4%` `[47.5%, 49.2%]` (`0.0169 -> 0.0087`) and top-10 median MAE by `46.2%`, vs. `43.4%` `[42.5%, 44.2%]` and `41.2%` when removing the shared consensus set `O` (overlapping `76.6%` of top-10 own tails vs. `39.3%` for ranks 41–73).
+- **Exploratory spin-quenching checks (`E1`–`E5`)** are explicitly labeled exploratory; no fresh DFT runs were performed.
