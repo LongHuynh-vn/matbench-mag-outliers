@@ -1,0 +1,19 @@
+{
+ "n_unique": 215488,
+ "n_outliers": 5861,
+ "n_controls": 5861,
+ "control_tier_counts": {
+  "1": 4721,
+  "2": 1125,
+  "3": 15
+ },
+ "frac_has_mag": {
+  "outlier": 0.822,
+  "control": 0.822
+ },
+ "n_cse_entries_scanned": 257489,
+ "cse_magnetisation_or_data_fields": {},
+ "structures_extracted": 11722,
+ "structures_dropped": {},
+ "n_alex_sample_pairs": 1500
+}

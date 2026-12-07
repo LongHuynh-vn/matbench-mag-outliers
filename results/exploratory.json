@@ -1,0 +1,245 @@
+{
+ "_note": "EXPLORATORY; eV/atom; quenched = max |site moment| < 0.5 muB in the matched Alexandria entry",
+ "E1_mace_noncopy_sp_dominated": {
+  "n": 123,
+  "median_dA_star": -0.2147,
+  "median_s": -0.1662,
+  "share_alex_closes_half_gap": 0.9187,
+  "share_pes_like": 0.0813,
+  "median_model_minus_alex": 0.0359,
+  "median_abs_model_minus_alex": 0.0454,
+  "share_alex_entry_magnetic": 0.9593
+ },
+ "E1_orb_noncopy_sp_dominated": {
+  "n": 117,
+  "median_dA_star": -0.2147,
+  "median_s": -0.1597,
+  "share_alex_closes_half_gap": 0.9316,
+  "share_pes_like": 0.0684,
+  "median_model_minus_alex": 0.0326,
+  "median_abs_model_minus_alex": 0.0421,
+  "share_alex_entry_magnetic": 0.9744
+ },
+ "E1_noncopy_share": {
+  "outlier": 0.1513,
+  "control": 0.0743
+ },
+ "E2_quenched_share_magnetic_materials": {
+  "outlier": {
+   "n": 1174,
+   "quenched": 0.6397
+  },
+  "control": {
+   "n": 1233,
+   "quenched": 0.1736
+  }
+ },
+ "E2_quenched_share_magnetic_materials_copy_only": {
+  "outlier": 0.7351,
+  "control": 0.1741
+ },
+ "E2_quenched_share_magnetic_materials_noncopy_only": {
+  "outlier": 0.1297,
+  "control": 0.1667
+ },
+ "E2_per_element_[outlier,control]": {
+  "V": {
+   "n": [
+    32,
+    36
+   ],
+   "quenched": [
+    0.4688,
+    0.3333
+   ]
+  },
+  "Cr": {
+   "n": [
+    114,
+    115
+   ],
+   "quenched": [
+    0.6667,
+    0.1826
+   ]
+  },
+  "Mn": {
+   "n": [
+    339,
+    358
+   ],
+   "quenched": [
+    0.6726,
+    0.1704
+   ]
+  },
+  "Fe": {
+   "n": [
+    258,
+    275
+   ],
+   "quenched": [
+    0.5814,
+    0.1673
+   ]
+  },
+  "Co": {
+   "n": [
+    80,
+    82
+   ],
+   "quenched": [
+    0.65,
+    0.1098
+   ]
+  },
+  "Ni": {
+   "n": [
+    71,
+    75
+   ],
+   "quenched": [
+    0.7042,
+    0.3867
+   ]
+  },
+  "Cu": {
+   "n": [
+    62,
+    64
+   ],
+   "quenched": [
+    0.871,
+    0.25
+   ]
+  },
+  "Ce": {
+   "n": [
+    29,
+    30
+   ],
+   "quenched": [
+    0.7931,
+    0.3667
+   ]
+  },
+  "Eu": {
+   "n": [
+    26,
+    33
+   ],
+   "quenched": [
+    0.0,
+    0.0
+   ]
+  },
+  "U": {
+   "n": [
+    35,
+    37
+   ],
+   "quenched": [
+    0.2857,
+    0.2162
+   ]
+  },
+  "Np": {
+   "n": [
+    108,
+    108
+   ],
+   "quenched": [
+    0.5833,
+    0.1204
+   ]
+  },
+  "Pu": {
+   "n": [
+    277,
+    285
+   ],
+   "quenched": [
+    0.7545,
+    0.0456
+   ]
+  }
+ },
+ "E3_mace_s_by_dft_magnetic_state": {
+  "outlier:nonmag_elements": {
+   "n": 227,
+   "median_s": 0.0053,
+   "share_s_lt_m0p1": 0.0132
+  },
+  "outlier:mag_quenched": {
+   "n": 751,
+   "median_s": -0.1394,
+   "share_s_lt_m0p1": 0.6298
+  },
+  "outlier:mag_spin_polarised": {
+   "n": 423,
+   "median_s": -0.1052,
+   "share_s_lt_m0p1": 0.5154
+  },
+  "control:nonmag_elements": {
+   "n": 247,
+   "median_s": 0.0018,
+   "share_s_lt_m0p1": 0.0
+  },
+  "control:mag_quenched": {
+   "n": 214,
+   "median_s": -0.0004,
+   "share_s_lt_m0p1": 0.0093
+  },
+  "control:mag_spin_polarised": {
+   "n": 1019,
+   "median_s": 0.0058,
+   "share_s_lt_m0p1": 0.0079
+  }
+ },
+ "E3_orb_s_by_dft_magnetic_state": {
+  "outlier:nonmag_elements": {
+   "n": 227,
+   "median_s": 0.0028,
+   "share_s_lt_m0p1": 0.0044
+  },
+  "outlier:mag_quenched": {
+   "n": 751,
+   "median_s": -0.1366,
+   "share_s_lt_m0p1": 0.6418
+  },
+  "outlier:mag_spin_polarised": {
+   "n": 423,
+   "median_s": -0.1103,
+   "share_s_lt_m0p1": 0.5319
+  },
+  "control:nonmag_elements": {
+   "n": 247,
+   "median_s": 0.0007,
+   "share_s_lt_m0p1": 0.0
+  },
+  "control:mag_quenched": {
+   "n": 214,
+   "median_s": 0.0006,
+   "share_s_lt_m0p1": 0.0093
+  },
+  "control:mag_spin_polarised": {
+   "n": 1019,
+   "median_s": 0.0053,
+   "share_s_lt_m0p1": 0.002
+  }
+ },
+ "E4_share_of_best_abs_err_on_sampled_outliers": {
+  "mag_quenched": 0.5519,
+  "mag_spin_polarised": 0.2842,
+  "nonmag_elements": 0.1639,
+  "share_count_mag_quenched": 0.536
+ },
+ "E5_tier1_pairs_both_matched_magnetic": {
+  "n_pairs": 928,
+  "outlier_quenched_control_not": 484,
+  "control_quenched_outlier_not": 34,
+  "both": 128,
+  "neither": 282,
+  "exact_mcnemar_p": 5.435020033664844e-103
+ }
+}

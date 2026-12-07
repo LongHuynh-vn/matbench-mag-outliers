@@ -1,0 +1,187 @@
+{
+ "_note": "eV/atom unless stated; s = SP error at DFT geometry, r = relaxation part, t = released total error",
+ "b_mace-mpa-0": {
+  "n_outliers": 5861,
+  "n_controls": 5861,
+  "n_O_m": 5398,
+  "coverage_O_m": 0.921,
+  "pipeline_check_median_abs_s_controls": 0.0138,
+  "pipeline_ok": true,
+  "median_abs_s_controls": 0.0138,
+  "median_abs_t_controls": 0.0153,
+  "median_abs_s_O_m": 0.1009,
+  "median_s_O_m": -0.0979,
+  "median_abs_r_O_m": 0.0965,
+  "median_r_O_m": -0.0432,
+  "median_t_O_m": -0.1954,
+  "share_SP_dominated": 0.5126,
+  "share_path_dominated": 0.4874,
+  "share_O_m_abs_s_gt_0p1": 0.5024,
+  "share_O_m_s_same_sign_as_t": 0.8505,
+  "frac_of_total_abs_err_at_dft_geometry": 0.4864,
+  "median_abs_s_O_m_magnetic": 0.1262,
+  "median_abs_s_O_m_nonmagnetic": 0.0157,
+  "share_SP_dominated_magnetic": 0.6033,
+  "share_SP_dominated_nonmagnetic": 0.0121,
+  "n_O_m_nonmagnetic": 828,
+  "median_fmax_dft_struct": [
+   0.2301,
+   0.1032
+  ]
+ },
+ "b_orb-v3": {
+  "n_outliers": 5861,
+  "n_controls": 5861,
+  "n_O_m": 5559,
+  "coverage_O_m": 0.9485,
+  "pipeline_check_median_abs_s_controls": 0.0082,
+  "pipeline_ok": true,
+  "median_abs_s_controls": 0.0082,
+  "median_abs_t_controls": 0.0095,
+  "median_abs_s_O_m": 0.0949,
+  "median_s_O_m": -0.0941,
+  "median_abs_r_O_m": 0.1048,
+  "median_r_O_m": -0.0455,
+  "median_t_O_m": -0.196,
+  "share_SP_dominated": 0.4893,
+  "share_path_dominated": 0.5107,
+  "share_O_m_abs_s_gt_0p1": 0.4879,
+  "share_O_m_s_same_sign_as_t": 0.8412,
+  "frac_of_total_abs_err_at_dft_geometry": 0.4571,
+  "median_abs_s_O_m_magnetic": 0.1223,
+  "median_abs_s_O_m_nonmagnetic": 0.0069,
+  "share_SP_dominated_magnetic": 0.5814,
+  "share_SP_dominated_nonmagnetic": 0.0,
+  "n_O_m_nonmagnetic": 881,
+  "median_fmax_dft_struct": [
+   0.1582,
+   0.0647
+  ]
+ },
+ "verdict_H_path": "MIXED",
+ "c_match_rate": {
+  "outlier": 0.934,
+  "control": 0.9867
+ },
+ "c_n_queried": {
+  "outlier": 1500,
+  "control": 1500
+ },
+ "c_copy_check_frac_controls_abs_dA_lt_1meV": 0.9257,
+ "c_alexandria_is_copy": true,
+ "c_controls_dA": {
+  "median": 0.0,
+  "median_abs": 0.0,
+  "q25": 0.0,
+  "q75": 0.0,
+  "frac_le_m0p05": 0.0115,
+  "n": 1480
+ },
+ "c_outliers_dA_all_matched": {
+  "median": 0.0,
+  "q25": 0.0,
+  "q75": 0.0,
+  "frac_le_m0p05": 0.1178,
+  "n": 1401
+ },
+ "c_secondary_lowest_any_polymorph_minus_wbm": {
+  "outlier": {
+   "median": -0.1631,
+   "frac_le_m0p05": 0.6127,
+   "n": 1466
+  },
+  "control": {
+   "median": 0.0,
+   "frac_le_m0p05": 0.262,
+   "n": 1494
+  }
+ },
+ "c_mace-mpa-0": {
+  "n": 728,
+  "median_dA_star": 0.0,
+  "median_abs_dA_star": 0.0,
+  "share_alex_closes_half_gap": 0.1552,
+  "share_pes_like": 0.8448,
+  "median_s": -0.1883,
+  "median_model_minus_alex": -0.1665,
+  "median_abs_model_minus_alex": 0.1684,
+  "H_label": "UNDETERMINED",
+  "H_PES": "UNDETERMINED",
+  "n_label_consistent": 113,
+  "spin_rate_label_consistent": 0.9912,
+  "spin_rate_their_matched_controls": 0.9196,
+  "n_their_matched_controls": 112,
+  "spin_related": false,
+  "share_label_consistent_nonmagnetic": 0.0088,
+  "share_label_consistent_alex_moment_zero": 0.0
+ },
+ "c_orb-v3": {
+  "n": 718,
+  "median_dA_star": 0.0,
+  "median_abs_dA_star": 0.0,
+  "share_alex_closes_half_gap": 0.1518,
+  "share_pes_like": 0.8482,
+  "median_s": -0.1832,
+  "median_model_minus_alex": -0.1644,
+  "median_abs_model_minus_alex": 0.1649,
+  "H_label": "UNDETERMINED",
+  "H_PES": "UNDETERMINED",
+  "n_label_consistent": 109,
+  "spin_rate_label_consistent": 1.0,
+  "spin_rate_their_matched_controls": 0.9083,
+  "n_their_matched_controls": 109,
+  "spin_related": false,
+  "share_label_consistent_nonmagnetic": 0.0,
+  "share_label_consistent_alex_moment_zero": 0.0
+ },
+ "a_prime_moment_per_mag_atom": {
+  "n": [
+   1174,
+   1233
+  ],
+  "median": [
+   0.05,
+   2.7368
+  ],
+  "frac_lt_0p5": [
+   0.6542,
+   0.1841
+  ],
+  "ks_stat": 0.4893,
+  "ks_p": 3.4052794707565353e-131,
+  "_note": "[outliers, controls]; Alexandria's moments for its own (lowest-energy matched) run"
+ },
+ "verdict_H_label": "UNDETERMINED",
+ "verdict_H_PES": "UNDETERMINED",
+ "ranking": {
+  "n_models": 73,
+  "n_O": 5861,
+  "n_alt_outliers_next10": 5660,
+  "overlap_alt_with_O": 4777,
+  "relabel_iv_applied": false,
+  "n_relabelled": 1401,
+  "ii_minus_O": {
+   "kendall_tau_F1_rank_vs_full": 0.9962,
+   "n_top10_positions_changed": 0,
+   "n_top10_membership_changed": 0,
+   "max_abs_rank_change": 1,
+   "best_model": "dpa-4.1-max-oam-pft",
+   "best_F1": 0.9448,
+   "best_MAE": 0.0096
+  },
+  "iii_minus_O_next10": {
+   "kendall_tau_F1_rank_vs_full": 0.9932,
+   "n_top10_positions_changed": 2,
+   "n_top10_membership_changed": 0,
+   "max_abs_rank_change": 1,
+   "best_model": "dpa-4.1-max-oam-pft",
+   "best_F1": 0.9467,
+   "best_MAE": 0.0098
+  },
+  "i_full": {
+   "best_model": "dpa-4.1-max-oam-pft",
+   "best_F1": 0.9349,
+   "best_MAE": 0.0169
+  }
+ }
+}
